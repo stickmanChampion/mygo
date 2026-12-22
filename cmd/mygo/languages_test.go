@@ -128,7 +128,7 @@ func TestNSISDesktopShortcut(t *testing.T) {
 				"zh-Hans.json":    `{}`,
 				"zh-Hant-HK.json": `{}`,
 				"de.json":         `{"mygo.desktopShortcut": "Desktop-Verknüpfung \"Notizen\" für $USER erstellen"}`,
-				"fr.json":         `{}`,
+				"it.json":         `{}`, // MyGo is not translated to it
 			})
 			langs, err := c.languages()
 			if err != nil {
@@ -143,7 +143,7 @@ func TestNSISDesktopShortcut(t *testing.T) {
 				`LangString MYGO_DESKTOP_SHORTCUT ${LANG_SIMPCHINESE} "创建桌面快捷方式"`,
 				`LangString MYGO_DESKTOP_SHORTCUT ${LANG_TRADCHINESE} "建立桌面捷徑"`,
 				`LangString MYGO_DESKTOP_SHORTCUT ${LANG_GERMAN} "Desktop-Verknüpfung $\"Notizen$\" für $$USER erstellen"`,
-				`LangString MYGO_DESKTOP_SHORTCUT ${LANG_FRENCH} "Create a desktop shortcut"`,
+				`LangString MYGO_DESKTOP_SHORTCUT ${LANG_ITALIAN} "Create a desktop shortcut"`,
 			} {
 				if n := strings.Count(script, want+"\n"); n != 1 {
 					t.Errorf("the installer's languages have %d of %q, want one", n, want)

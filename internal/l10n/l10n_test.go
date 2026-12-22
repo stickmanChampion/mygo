@@ -13,7 +13,10 @@ import (
 	. "github.com/egoist/mygo/internal/l10n"
 
 	// The translations, which apps import for the languages they ship.
+	_ "github.com/egoist/mygo/locales/es"
+	_ "github.com/egoist/mygo/locales/fr"
 	_ "github.com/egoist/mygo/locales/ja"
+	_ "github.com/egoist/mygo/locales/pt-PT"
 	_ "github.com/egoist/mygo/locales/zh-Hans"
 	_ "github.com/egoist/mygo/locales/zh-Hant"
 )
@@ -86,6 +89,13 @@ func TestMessages(t *testing.T) {
 		{In("zh-TW").Undo(), "復原"},
 		{In("zh-HK").MenuOpenRecent(), "打開最近使用過的檔案"},
 		{In("de").Undo(), "Undo"},
+		{In("es-MX").Undo(), "Deshacer"},
+		{In("fr-CA").SaveChanges("a.txt"), "Voulez-vous enregistrer les modifications apportées au document «\u00a0a.txt\u00a0»\u00a0?"},
+		{In("pt-PT").Save(), "Guardar"},
+		{In("pt-AO").Save(), "Guardar"},
+		{In("fr").UnmodifiedLines(0), "0 ligne non modifiée"},
+		{In("pt-PT").UnmodifiedLines(0), "0 linhas não modificadas"},
+		{In("es").UnmodifiedLines(1000000), "1.000.000 de líneas sin modificar"},
 		{In("en").MenuQuitApp("Notes"), "Quit Notes"},
 		{In("zh-Hans").MenuQuitApp("Notes"), "退出Notes"},
 		{In("zh-Hant").MenuAbout("Notes"), "關於Notes"},
